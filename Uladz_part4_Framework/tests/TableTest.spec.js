@@ -40,8 +40,7 @@ test.describe('Тестирование таблицы', () => {
             await tablePage.search(''); // Очистили
         });
         await test.step('Проверить, что вернулись все 4 строки', async () => {
-            const count = await tablePage.table.getRowCount();
-            expect(count).toBe(4);
+            await expect(tablePage.table.rows).toHaveCount(4); 
         });
     });
 
