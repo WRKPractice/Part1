@@ -35,7 +35,7 @@ test.describe('Тестирование таблицы', () => {
     });
 
     test('Очистка поиска возвращает все строки', async () => {
-        await test.step( async () => {
+        await test.step('Очистка поиска', async () => {
             await tablePage.search('Мария');
             await tablePage.search(''); // Очистили
         });
