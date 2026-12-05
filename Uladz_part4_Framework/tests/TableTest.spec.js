@@ -13,31 +13,28 @@ test.describe('Тестирование таблицы', () => {
     // positive
     test('Отображение всех строк по умолчанию', async () => {
         await test.step('Проверить количество строк', async () => {
-            const count = await tablePage.table.getRowCount();
-            expect(count).toBe(4); // На странице 4 пользователя
+        await expect(tablePage.table.rows).toHaveCount(4); 
         });
     });
 
     test('Поиск по имени', async () => {
         await test.step('Вводим имя', async () => {
             await tablePage.search('Иван');
-            const count = await tablePage.table.getRowCount();
-            expect(count).toBe(1);
+            await expect(tablePage.table.rows).toHaveCount(1);
         });
     });
 
     test('Поиск по email', async () => {
         await test.step('Вводим email', async () => {
             await tablePage.search('cucumber@example.com');
-            const count = await tablePage.table.getRowCount();
-            expect(count).toBe(1);
+            await expect(tablePage.table.rows).toHaveCount(1);
         });
     });
 
     test('Очистка поиска возвращает все строки', async () => {
         await test.step('Очистка поиска', async () => {
             await tablePage.search('Мария');
-            await tablePage.search(''); // Очистили
+            await tablePage.search('');
         });
         await test.step('Проверить, что вернулись все 4 строки', async () => {
             await expect(tablePage.table.rows).toHaveCount(4); 
@@ -50,8 +47,7 @@ test.describe('Тестирование таблицы', () => {
             await tablePage.search('НетТакогоЧеловека999');
         });
         await test.step('Прверяем что таблица пуста', async () => {
-            const count = await tablePage.table.getRowCount();
-            expect(count).toBe(0);
+            await expect(tablePage.table.rows).toHaveCount(0);
         });
     });
 });
