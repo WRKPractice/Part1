@@ -1,0 +1,40 @@
+name: Playwright Tests (Uladzimir)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch: 
+
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 18
+        
+    - name: Install dependencies
+      working-directory: ./Uladz_part4_Framework 
+      run: npm ci
+
+    - name: Install Playwright Browsers
+      working-directory: ./Uladz_part4_Framework
+      run: npx playwright install --with-deps chromium
+
+    - name: Run Playwright tests
+      working-directory: ./Uladz_part4_Framework
+      run: npx playwright test
+
+    - name: Upload Playwright Report
+      uses: actions/upload-artifact@v4
+      if: always() # Сохраняем отчет, 
+      with:
+        name: playwright-report
+        path: ./Uladz_part4_Framework/playwright-report/
+        retention-days: 30
