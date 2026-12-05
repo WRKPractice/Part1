@@ -2,6 +2,9 @@ name: Playwright tests Tatsyana
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feat/Tatsyana-part4
 
 jobs:
   run-tests:
