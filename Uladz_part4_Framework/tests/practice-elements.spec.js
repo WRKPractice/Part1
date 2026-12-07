@@ -1,17 +1,9 @@
-const { test, expect } = require('@playwright/test');
-const { PracticeElementsPage } = require('../pages/PracticeElementsPage');
+const path = require('path');
+const { test, expect } = require('./fixtures');
 
 test.describe('Тестирование страницы Practice Elements', () => {
-    let practicePage;
 
-    // выполняется перед каждым тестом 
-    test.beforeEach(async ({ page }) => {
-        practicePage = new PracticeElementsPage(page);
-        await practicePage.open();
-        await practicePage.waitForLoad();
-    });
-
-    test('Тест прогресс-бара', async () => {
+    test('Тест прогресс-бара', async ({ practicePage }) => {
         await test.step('Запустить прогресс-бар', async () => {
             await practicePage.progressBar.start();
         });
@@ -26,7 +18,7 @@ test.describe('Тестирование страницы Practice Elements', () 
         });
     });
 
-    test('Drag and Drop', async () => {
+    test('Drag and Drop', async ({ practicePage }) => {
         await test.step('Перетащить элемент в дроп-зону', async () => {
             await practicePage.dragAndDrop.dragItemToZone();
         });
@@ -36,9 +28,9 @@ test.describe('Тестирование страницы Practice Elements', () 
         });
     });
 
-    test('Загрузка файла', async () => {
+    test('Загрузка файла', async ({ practicePage }) => {
         await test.step('Загрузить текстовый файл', async () => {
-            await practicePage.fileUploader.uploadFile('test.txt'); 
+            await practicePage.fileUploader.uploadFile(path.resolve(__dirname, '../test.txt')); 
         });
 
         await test.step('Проверить сообщение об успешной загрузке', async () => {

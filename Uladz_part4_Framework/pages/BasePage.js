@@ -12,8 +12,5 @@ class BasePage {
     async reload() {
         await this.page.reload();
     }
-    async waitForLoad() {
-        await this.page.waitForLoadState('domcontentloaded');
-    }
 }
 module.exports = { BasePage };

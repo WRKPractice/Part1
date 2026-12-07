@@ -5,7 +5,7 @@ const { FileUploaderComponent } = require('../components/FileUploaderComponent')
 
 class PracticeElementsPage extends BasePage {
     constructor(page) {
-        super(page, 'https://lms.threadqa.ru/xpath-practice-hub/practice/interactive-elements');
+        super(page, '/xpath-practice-hub/practice/interactive-elements');
 
     }
     get progressBar() {
