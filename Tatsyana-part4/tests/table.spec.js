@@ -1,15 +1,6 @@
-import {test} from '@playwright/test';
-import {TablePracticePage} from "../pages/TablePracticePage";
+import {test} from '../fixtures/pages.fixture.js';
 
-let tablePracticePage;
-
-test.beforeEach(async ({page}) => {
-    tablePracticePage = new TablePracticePage(page);
-    await test.step('Open table', async () => {
-        await tablePracticePage.open();
-    })
-})
-test('Search for users by name', async () => {
+test('Search for users by name', async ({tablePracticePage}) => {
     await test.step('Search for a user by name', async () => {
         await tablePracticePage.table.search('Иван Петров');
     });
@@ -20,7 +11,7 @@ test('Search for users by name', async () => {
     });
 });
 
-test('Sort users by name', async () => {
+test('Sort users by name', async ({tablePracticePage}) => {
     await tablePracticePage.table.verifyRowCount(4);
     const names = await tablePracticePage.table.getNames();
     await test.step('Sort users by name', async () => {
@@ -31,7 +22,7 @@ test('Sort users by name', async () => {
     });
 });
 
-test('Select all users', async () => {
+test('Select all users', async ({tablePracticePage}) => {
     await test.step('Select all users', async () => {
         await tablePracticePage.table.selectAll();
     });
@@ -42,7 +33,7 @@ test('Select all users', async () => {
     });
 });
 
-test('Clear search', async () => {
+test('Clear search', async ({tablePracticePage}) => {
     await test.step('Search for a user', async () => {
         await tablePracticePage.table.search('Иван Петров');
         await tablePracticePage.table.verifyRowCount(1);
@@ -57,7 +48,7 @@ test('Clear search', async () => {
     });
 });
 
-test('Search for a non-existent user', async () => {
+test('Search for a non-existent user', async ({tablePracticePage}) => {
     await test.step('Search for a non-existent user', async () => {
         await tablePracticePage.table.search('Петр Иванов');
     });

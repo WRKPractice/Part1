@@ -8,8 +8,8 @@ export class TableComponent extends BaseComponent {
         this.sortButton = this.rootLocator.getByTestId('table-sort-button');
         this.clearButton = this.rootLocator.getByTestId('clear-search-button');
         this.selectAllCheckbox = this.rootLocator.getByTestId('select-all-checkbox');
-        this.foundCount = this.rootLocator.locator("//span[contains(text(),'Найдено:')]");
-        this.selectedCount = this.rootLocator.locator("//span[text()='Выбрано:']/following-sibling::span");
+        this.foundCount = this.rootLocator.locator('span', {hasText: 'Найдено:'});
+        this.selectedCount = this.rootLocator.getByText(/^Выбрано:\s*\d+$/);
         this.rows = this.rootLocator.locator('tbody tr');
         this.rowCheckboxes = this.rows.locator('input[type="checkbox"]');
         this.nameCells = this.rootLocator.getByTestId(/^user-name-/);
@@ -57,10 +57,11 @@ export class TableComponent extends BaseComponent {
     }
 
     async verifySelectedCount(count) {
-        await expect(this.selectedCount).toHaveText(count.toString());
+        await expect(this.selectedCount).toHaveText(`Выбрано:${count}`);
     }
 
     async verifyAllSelected() {
+        await expect(this.rowCheckboxes.first()).toBeVisible();
         const checkboxes = await this.rowCheckboxes.all();
         for (const checkbox of checkboxes) {
             await expect(checkbox).toBeChecked();

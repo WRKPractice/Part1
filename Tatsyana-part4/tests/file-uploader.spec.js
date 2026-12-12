@@ -1,15 +1,22 @@
-import {test} from '@playwright/test';
-import {PracticeElementsPage} from '../pages/PracticeElementsPage';
+import {test} from '../fixtures/pages.fixture.js';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 
-test('Verify file upload', async ({page}) => {
-    const practiceElementsPage = new PracticeElementsPage(page);
-    await test.step('Open interactive elements page', async () => {
-        await practiceElementsPage.open();
-    });
-    await test.step('Upload a file', async () => {
-        await practiceElementsPage.fileUploader.uploadFile('test-data/Text.txt');
-    });
-    await test.step('Verify file upload', async () => {
-        await practiceElementsPage.fileUploader.verifyUpload('Text.txt');
-    });
+test('Verify file upload', async ({practiceElementsPage}) => {
+    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pw-upload-'));
+
+    try {
+        const filePath = await test.step('Download a file', async () => {
+            return await practiceElementsPage.fileUploader.downloadFile(tempDir);
+        });
+        await test.step('Upload a file', async () => {
+            await practiceElementsPage.fileUploader.uploadFile(filePath);
+        });
+        await test.step('Verify file upload', async () => {
+            await practiceElementsPage.fileUploader.verifyUpload(path.basename(filePath));
+        });
+    } finally {
+        await fs.rm(tempDir, {recursive: true, force: true});
+    }
 });

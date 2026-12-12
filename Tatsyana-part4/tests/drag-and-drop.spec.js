@@ -1,11 +1,6 @@
-import {test} from '@playwright/test';
-import {PracticeElementsPage} from '../pages/PracticeElementsPage';
+import {test} from '../fixtures/pages.fixture.js';
 
-test('Verify drag and drop', async ({page}) => {
-    const practiceElementsPage = new PracticeElementsPage(page);
-    await test.step('Open interactive elements page', async () => {
-        await practiceElementsPage.open();
-    });
+test('Verify drag and drop', async ({practiceElementsPage}) => {
     await test.step('Drag an element', async () => {
         await practiceElementsPage.dragAndDrop.dragTo();
     });

@@ -3,7 +3,7 @@ import {TableComponent} from "../components/TableComponent";
 
 export class TablePracticePage extends BasePage {
     constructor(page) {
-        super(page, 'https://lms.threadqa.ru/xpath-practice-hub/practice/data-table');
+        super(page, '/xpath-practice-hub/practice/data-table');
     }
 
     get table() {
