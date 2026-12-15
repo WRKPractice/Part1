@@ -1,5 +1,6 @@
-const path = require('path');
+
 const { test, expect } = require('./fixtures');
+const { createTempFile } = require('./txt-fixturest');
 
 test.describe('Тестирование страницы Practice Elements', () => {
 
@@ -30,7 +31,8 @@ test.describe('Тестирование страницы Practice Elements', () 
 
     test('Загрузка файла', async ({ practicePage }) => {
         await test.step('Загрузить текстовый файл', async () => {
-            await practicePage.fileUploader.uploadFile(path.resolve(__dirname, '../test.txt')); 
+            const filePath = createTempFile();
+            await practicePage.fileUploader.uploadFile(filePath);
         });
 
         await test.step('Проверить сообщение об успешной загрузке', async () => {

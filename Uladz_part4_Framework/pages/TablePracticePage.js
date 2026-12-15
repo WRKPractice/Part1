@@ -11,7 +11,7 @@ class TablePracticePage extends BasePage {
         const root = this.page.locator('div')
             .filter({ has: this.page.locator('[data-testid="table-search-field"]') })
             .filter({ has: this.page.locator('[data-testid="data-table"]') })
-            .first();
+            .last();
         return new TableComponent(root);
     }    
 }
